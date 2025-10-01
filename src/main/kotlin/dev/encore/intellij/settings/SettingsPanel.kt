@@ -12,6 +12,7 @@ class SettingsPanel {
     private val myMainPanel: JPanel
     private val enableStatus: JBCheckBox = JBCheckBox("Enable Encore plugin", true)
     private val file = TextFieldWithBrowseButton()
+    private val appPath = TextFieldWithBrowseButton()
 
     init {
         myMainPanel = FormBuilder.createFormBuilder()
@@ -19,6 +20,8 @@ class SettingsPanel {
             .addLabeledComponent("Enable plugin", enableStatus)
             .addLabeledComponent("Path to Encore binary", file)
             .addComponent(JBLabel("If changing the Encore binary, you will need to reopen your project to pickup the new version"))
+            .addLabeledComponent("Encore app directory (optional)", appPath)
+            .addComponent(JBLabel("Leave empty to auto-detect, or specify the directory containing encore.app"))
             .addComponentFillVertically(JPanel(), 0)
             .panel
     }
@@ -29,6 +32,14 @@ class SettingsPanel {
             "Path to encore binary",
             null,
             encoreBinaryDescriptor(),
+            TextComponentAccessor.TEXT_FIELD_WHOLE_TEXT,
+        )
+
+        appPath.addBrowseFolderListener(
+            "",
+            "Directory containing encore.app",
+            null,
+            com.intellij.openapi.fileChooser.FileChooserDescriptorFactory.createSingleFolderDescriptor(),
             TextComponentAccessor.TEXT_FIELD_WHOLE_TEXT,
         )
 
@@ -53,5 +64,13 @@ class SettingsPanel {
 
     fun setFile(newFile: String) {
         file.text = newFile
+    }
+
+    fun getAppPath(): String {
+        return appPath.text
+    }
+
+    fun setAppPath(newPath: String) {
+        appPath.text = newPath
     }
 }

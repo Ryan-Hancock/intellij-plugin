@@ -16,6 +16,7 @@ class Settings : Configurable {
         var modified = false
         modified = modified || mySettingsComponent!!.getEnable() != settings.enabled
         modified = modified || mySettingsComponent!!.getFile() != settings.encoreBinary
+        modified = modified || mySettingsComponent!!.getAppPath() != settings.encoreAppPath
 
         return modified
     }
@@ -24,12 +25,14 @@ class Settings : Configurable {
         val settings = settingsState()
         settings.enabled = mySettingsComponent!!.getEnable()
         settings.encoreBinary = mySettingsComponent!!.getFile()
+        settings.encoreAppPath = mySettingsComponent!!.getAppPath()
     }
 
     override fun reset() {
         val settings = settingsState()
         mySettingsComponent!!.setEnable(settings.enabled)
         mySettingsComponent!!.setFile(settings.encoreBinary)
+        mySettingsComponent!!.setAppPath(settings.encoreAppPath)
     }
 
     override fun disposeUIResources() {

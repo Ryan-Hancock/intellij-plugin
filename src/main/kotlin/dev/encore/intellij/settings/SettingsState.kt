@@ -13,6 +13,7 @@ import com.intellij.util.xmlb.XmlSerializerUtil
 class SettingsState : PersistentStateComponent<SettingsState> {
     var enabled: Boolean = true
     var encoreBinary: String = "encore"
+    var encoreAppPath: String = ""
 
     override fun getState(): SettingsState {
         return this

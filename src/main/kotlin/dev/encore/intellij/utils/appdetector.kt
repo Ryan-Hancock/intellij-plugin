@@ -31,6 +31,19 @@ fun isInEncoreApp(project: Project): Boolean {
         return false
     }
 
+    val settings = settingsState()
+
+    // First check if a custom encore app path is configured
+    if (settings.encoreAppPath.isNotEmpty()) {
+        val customPath = com.intellij.openapi.vfs.LocalFileSystem.getInstance().findFileByPath(settings.encoreAppPath)
+        if (customPath != null && customPath.isDirectory) {
+            val appFile = customPath.findChild(EncoreAppFile)
+            if (appFile != null && appFile.exists()) {
+                return true
+            }
+        }
+    }
+
     // Check if the projects root directory has an encore.app file
     val projectDir = project.guessProjectDir() ?: return false
     val appFile = projectDir.findChild(EncoreAppFile)
