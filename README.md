@@ -28,3 +28,17 @@ a new API
 
   Download the [latest release](https://github.com/encoredev/intellij-plugin/releases/latest) and install it manually using
   <kbd>Settings/Preferences</kbd> > <kbd>Plugins</kbd> > <kbd>⚙️</kbd> > <kbd>Install plugin from disk...</kbd>
+
+## Configuration
+
+The plugin can be configured in <kbd>Settings/Preferences</kbd> > <kbd>Tools</kbd> > <kbd>Encore</kbd>
+
+### Encore App Directory
+
+By default, the plugin auto-detects Encore apps by looking for `encore.app` in your project root directory. If your Encore app is located in a subdirectory, you can configure a custom path:
+
+1. Go to <kbd>Settings/Preferences</kbd> > <kbd>Tools</kbd> > <kbd>Encore</kbd>
+2. Set the "Encore app directory (optional)" to the directory containing your `encore.app` file
+3. Reopen your project for the changes to take effect
+
+This is useful for monorepo setups or projects where the Encore app is not at the root level.
