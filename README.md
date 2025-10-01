@@ -42,3 +42,39 @@ By default, the plugin auto-detects Encore apps by looking for `encore.app` in y
 3. Reopen your project for the changes to take effect
 
 This is useful for monorepo setups or projects where the Encore app is not at the root level.
+
+## Building from Source
+
+### Prerequisites
+
+- Java 11 or higher
+- Gradle (included via wrapper)
+
+### Build Steps
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/encoredev/intellij-plugin.git
+   cd intellij-plugin
+   ```
+
+2. Build the plugin:
+   ```bash
+   ./gradlew buildPlugin
+   ```
+
+3. The compiled plugin will be available at `build/distributions/`
+
+### Running in Development
+
+To test the plugin in a development IDE instance:
+
+```bash
+./gradlew runIde
+```
+
+### Other Useful Commands
+
+- Run tests: `./gradlew test`
+- Run code quality checks: `./gradlew check`
+- Verify plugin: `./gradlew verifyPlugin`
